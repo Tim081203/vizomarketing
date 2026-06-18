@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIZO Optic — Маркетинговый штаб</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#E8531A;
+  --orange-light:#F2784B;
+  --orange-pale:#FDF0EB;
+  --beige:#C8A898;
+  --beige-light:#F5EDE8;
+  --dark:#1A1A1A;
+  --dark2:#3D3D3D;
+  --mid:#6B6B6B;
+  --light:#F8F7F5;
+  --white:#FFFFFF;
+  --border:#E5E0DC;
+  --green:#3D9E5F;
+  --green-light:#EBF7EF;
+  --red:#D94F3D;
+  --red-light:#FDECEA;
+  --amber:#E8A020;
+  --amber-light:#FDF5E6;
+  --purple:#6B5DD3;
+  --purple-light:#F0EEFF;
+  --font:'Montserrat',sans-serif;
+  --r:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--light);color:var(--dark);display:flex;flex-direction:column}
+
+/* TOPBAR */
+.topbar{height:56px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.logo-circle{width:34px;height:34px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-svg{width:22px;height:22px}
+.brand-name{font-size:15px;font-weight:800;color:var(--orange);letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--mid);font-weight:500}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.top-date{font-size:12px;color:var(--mid);background:var(--light);padding:5px 14px;border-radius:20px;border:1px solid var(--border);font-weight:500}
+.top-btn{padding:7px 18px;background:var(--orange);color:var(--white);border:none;border-radius:var(--r);font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);letter-spacing:.3px}
+.top-btn:hover{background:var(--orange-light)}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:192px;background:var(--white);border-right:1px solid var(--border);padding:16px 10px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.sidebar-section{font-size:10px;color:var(--beige);letter-spacing:2px;text-transform:uppercase;padding:10px 10px 5px;margin-top:4px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--r);cursor:pointer;border:none;background:transparent;color:var(--mid);font-size:12px;font-family:var(--font);width:100%;text-align:left;font-weight:500;transition:all .15s}
+.nav-item:hover{background:var(--orange-pale);color:var(--orange)}
+.nav-item.active{background:var(--orange);color:var(--white)}
+.nav-item .nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;font-weight:700}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:24px;background:var(--light)}
+.main::-webkit-scrollbar{width:4px}
+.main::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+/* PAGE HEADER (like PDF style) */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.page-title{font-size:28px;font-weight:800;color:var(--orange);line-height:1.1}
+.page-num{font-size:13px;color:var(--mid);font-weight:600;background:var(--white);border:1px solid var(--border);padding:4px 12px;border-radius:20px}
+
+/* STAT CARDS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:box-shadow .15s}
+.stat:hover{box-shadow:0 2px 8px rgba(232,83,26,.1)}
+.stat-label{font-size:10px;color:var(--mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.stat-val{font-size:28px;font-weight:800;color:var(--dark)}
+.stat-sub{font-size:11px;color:var(--mid);margin-top:4px;font-weight:500}
+.stat-bar{height:3px;background:var(--border);border-radius:2px;margin-top:10px;overflow:hidden}
+.stat-fill{height:100%;border-radius:2px}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sec-title{font-size:14px;font-weight:700;color:var(--dark)}
+.sec-count{font-size:12px;color:var(--mid);margin-left:8px;font-weight:500}
+.sec-btn{padding:6px 14px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);color:var(--mid);font-size:12px;cursor:pointer;font-family:var(--font);font-weight:600;transition:all .15s}
+.sec-btn:hover{border-color:var(--orange);color:var(--orange)}
+.sec-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.sec-btn.primary:hover{background:var(--orange-light)}
+
+/* FILTERS */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--white);color:var(--mid);font-size:11px;cursor:pointer;font-family:var(--font);font-weight:600;transition:all .15s}
+.fbtn.on{border-color:var(--orange);color:var(--orange);background:var(--orange-pale)}
+.fbtn:hover:not(.on){border-color:var(--beige);color:var(--dark)}
+
+/* PROGRESS BAR */
+.prg-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-bottom:20px}
+.prg-hd{display:flex;justify-content:space-between;margin-bottom:8px}
+.prg-label{font-size:12px;color:var(--mid);font-weight:600}
+.prg-pct{font-size:13px;font-weight:800;color:var(--orange)}
+.prg-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prg-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-light));border-radius:3px;transition:width .5s}
+
+/* ALERT */
+.alert{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:var(--r);font-size:12px;margin-bottom:8px;font-weight:500}
+.alert-red{background:var(--red-light);border:1px solid rgba(217,79,61,.2);color:var(--red)}
+.alert-green{background:var(--green-light);border:1px solid rgba(61,158,95,.2);color:var(--green)}
+
+/* TASK CARD */
+.task-list{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.task-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:13px 16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.task-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.task-card.p1::before{background:var(--red)}
+.task-card.p2::before{background:var(--amber)}
+.task-card.p3::before{background:var(--green)}
+.task-card:hover{border-color:var(--orange);box-shadow:0 2px 10px rgba(232,83,26,.08)}
+.task-card.done{opacity:.45}
+.task-card.expanded{border-color:var(--orange);box-shadow:0 2px 10px rgba(232,83,26,.12)}
+.tc-check{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;background:var(--white)}
+.tc-check:hover{border-color:var(--green)}
+.tc-check.on{background:var(--green);border-color:var(--green)}
+.tc-check.on::after{content:'✓';color:#fff;font-size:12px;font-weight:800}
+.tc-body{flex:1;min-width:0}
+.tc-title{font-size:13px;color:var(--dark);font-weight:600;margin-bottom:6px;line-height:1.4}
+.task-card.done .tc-title{text-decoration:line-through;color:var(--mid)}
+.tc-desc{font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:8px;display:none;font-weight:400}
+.task-card.expanded .tc-desc{display:block}
+.tc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700}
+.tag-p1{background:var(--red-light);color:var(--red)}
+.tag-p2{background:var(--amber-light);color:var(--amber)}
+.tag-p3{background:var(--green-light);color:var(--green)}
+.t-owner{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--mid);background:var(--light);padding:2px 8px;border-radius:4px;font-weight:500}
+.t-status{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600}
+.s-new{background:var(--light);color:var(--mid)}
+.s-progress{background:var(--purple-light);color:var(--purple)}
+.s-done{background:var(--green-light);color:var(--green)}
+.tc-dl{font-size:11px;color:var(--mid);font-weight:500}
+.tc-dl.urg{color:var(--red);font-weight:700}
+.tc-dl.soon{color:var(--amber);font-weight:600}
+.tc-actions{display:none;gap:6px;margin-top:10px}
+.task-card.expanded .tc-actions{display:flex}
+.tc-act-btn{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:var(--white);color:var(--mid);font-size:11px;cursor:pointer;font-family:var(--font);font-weight:600;transition:all .15s}
+.tc-act-btn:hover{border-color:var(--orange);color:var(--orange)}
+.tc-act-btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+/* KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kanban-col{background:var(--light);border-radius:var(--r);padding:12px;border:1px solid var(--border)}
+.kanban-hd{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.k-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:all .15s;border-left:3px solid transparent}
+.k-card.kp1{border-left-color:var(--red)}
+.k-card.kp2{border-left-color:var(--amber)}
+.k-card.kp3{border-left-color:var(--green)}
+.k-card:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(232,83,26,.1)}
+.k-title{font-size:12px;color:var(--dark);margin-bottom:6px;line-height:1.4;font-weight:600}
+.k-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.k-owner{font-size:10px;color:var(--mid);font-weight:500}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dh{text-align:center;font-size:10px;color:var(--mid);padding:6px 4px;letter-spacing:1px;font-weight:700}
+.cal-day{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:7px;min-height:80px;cursor:pointer;transition:all .15s}
+.cal-day:hover{border-color:var(--orange);box-shadow:0 1px 4px rgba(232,83,26,.1)}
+.cal-day.today{border-color:var(--orange);background:var(--orange-pale)}
+.cal-day.has-ev{border-color:rgba(232,83,26,.3)}
+.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+.cal-dn{font-size:11px;color:var(--mid);margin-bottom:4px;font-weight:700}
+.cal-day.today .cal-dn{color:var(--orange);font-size:12px}
+.cal-ev{font-size:10px;padding:2px 5px;border-radius:3px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4;font-weight:500}
+.ce-p1{background:var(--red-light);color:var(--red)}
+.ce-p2{background:var(--amber-light);color:var(--amber)}
+.ce-p3{background:var(--green-light);color:var(--green)}
+.ce-smm{background:var(--purple-light);color:var(--purple)}
+
+/* CONTENT PLAN */
+.cp-week-title{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px;padding:8px 12px;background:var(--beige-light);border-radius:var(--r);border-left:3px solid var(--orange)}
+.cp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.cp-cell{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:8px;min-height:90px;transition:border-color .15s}
+.cp-cell:hover{border-color:var(--orange)}
+.cp-day{font-size:10px;color:var(--mid);margin-bottom:5px;font-weight:700;letter-spacing:.5px}
+.cp-post{font-size:10px;padding:4px 6px;border-radius:4px;margin-bottom:4px;line-height:1.4;font-weight:600}
+.cp-reels{background:var(--red-light);color:var(--red)}
+.cp-post-ig{background:var(--purple-light);color:var(--purple)}
+.cp-stories{background:var(--orange-pale);color:var(--orange)}
+.cp-tiktok{background:var(--green-light);color:var(--green)}
+
+/* TABLE */
+.vizo-table{width:100%;border-collapse:collapse;font-size:12px}
+.vizo-table th{background:var(--dark2);color:var(--white);padding:10px 14px;text-align:left;font-weight:700;font-size:11px;letter-spacing:.5px}
+.vizo-table th:first-child{border-radius:var(--r) 0 0 0}
+.vizo-table th:last-child{border-radius:0 var(--r) 0 0}
+.vizo-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--dark2);vertical-align:top;font-weight:500}
+.vizo-table tr:hover td{background:var(--orange-pale)}
+.vizo-table td:first-child{font-weight:700;color:var(--dark)}
+.vizo-table .vizo-row td{background:rgba(232,83,26,.06);font-weight:700}
+.vizo-table .vizo-row td:first-child{color:var(--orange)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,26,26,.5);display:flex;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(6px)}
+.modal{background:var(--white);border-radius:12px;padding:28px;width:480px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.modal-title{font-size:18px;font-weight:800;color:var(--dark);margin-bottom:22px}
+.form-g{margin-bottom:14px}
+.form-label{font-size:10px;color:var(--mid);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;display:block;font-weight:700}
+.form-input{width:100%;background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;color:var(--dark);font-size:13px;font-family:var(--font);outline:none;transition:border-color .15s;font-weight:500}
+.form-input:focus{border-color:var(--orange);background:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+.btn-c{padding:10px 20px;background:var(--light);border:1px solid var(--border);border-radius:var(--r);color:var(--mid);font-size:13px;cursor:pointer;font-family:var(--font);font-weight:600}
+.btn-s{padding:10px 24px;background:var(--orange);border:none;border-radius:var(--r);color:#fff;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--font)}
+.btn-s:hover{background:var(--orange-light)}
+
+/* UGC TABLE */
+.ugc-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+
+/* SHOOTS */
+.shoot-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin-bottom:8px;display:flex;gap:14px;align-items:flex-start;transition:all .15s}
+.shoot-card:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(232,83,26,.08)}
+.shoot-icon{width:40px;height:40px;background:var(--orange-pale);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.shoot-body{flex:1}
+.shoot-title{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.shoot-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.shoot-desc{font-size:12px;color:var(--mid);margin-top:5px;font-weight:400}
+
+select.form-input option{background:var(--white)}
+.empty{text-align:center;padding:48px;color:var(--mid);font-size:13px;font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-circle">
+      <svg class="logo-svg" viewBox="0 0 40 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="10" cy="11" r="8" stroke="white" stroke-width="2.5" fill="none"/>
+        <circle cx="30" cy="11" r="8" stroke="white" stroke-width="2.5" fill="none"/>
+        <line x1="18" y1="11" x2="22" y2="11" stroke="white" stroke-width="2.5"/>
+        <line x1="2" y1="11" x2="2" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="38" y1="11" x2="38" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">VIZO OPTIC</div>
+      <div class="brand-sub">Маркетинговый штаб · Кокшетау</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="top-date" id="top-date"></div>
+    <button class="top-btn" onclick="openModal()">+ Новая задача</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">Управление</div>
+    <button class="nav-item active" onclick="go('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span>Дашборд</button>
+    <button class="nav-item" onclick="go('tasks')" id="nav-tasks"><span class="nav-icon">✅</span>Задачи<span class="nav-badge" id="badge-t">0</span></button>
+    <button class="nav-item" onclick="go('kanban')" id="nav-kanban"><span class="nav-icon">🗂</span>Канбан</button>
+    <button class="nav-item" onclick="go('calendar')" id="nav-calendar"><span class="nav-icon">📅</span>Календарь</button>
+    <div class="sidebar-section">Маркетинг</div>
+    <button class="nav-item" onclick="go('content')" id="nav-content"><span class="nav-icon">📝</span>Контент-план</button>
+    <button class="nav-item" onclick="go('shoots')" id="nav-shoots"><span class="nav-icon">🎬</span>Съёмки</button>
+    <button class="nav-item" onclick="go('ugc')" id="nav-ugc"><span class="nav-icon">🤝</span>Партнёры</button>
+    <button class="nav-item" onclick="go('competitors')" id="nav-competitors"><span class="nav-icon">🔍</span>Конкуренты</button>
+  </div>
+
+  <div class="main" id="main"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Новая задача</div>
+    <div class="form-g"><label class="form-label">Название</label><input class="form-input" id="f-title" placeholder="Что нужно сделать?"></div>
+    <div class="form-g"><label class="form-label">Описание</label><textarea class="form-input" id="f-desc" rows="2" placeholder="Детали..."></textarea></div>
+    <div class="form-row">
+      <div class="form-g"><label class="form-label">Дедлайн</label><input class="form-input" type="date" id="f-dl"></div>
+      <div class="form-g"><label class="form-label">Ответственный</label><input class="form-input" id="f-owner" placeholder="Имя"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-g"><label class="form-label">Приоритет</label>
+        <select class="form-input" id="f-prio"><option value="P1">P1 — Высокий</option><option value="P2">P2 — Средний</option><option value="P3">P3 — Низкий</option></select>
+      </div>
+      <div class="form-g"><label class="form-label">Статус</label>
+        <select class="form-input" id="f-status"><option>Не начато</option><option>В процессе</option><option>Готово</option></select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-c" onclick="closeModal()">Отмена</button>
+      <button class="btn-s" onclick="saveTask()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const today=new Date(),todayStr=today.toISOString().split('T')[0];
+document.getElementById('top-date').textContent=today.toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+
+const TASKS=[
+  {id:1,title:'Провести фотосессию с жителями Кокшетау и новой коллекцией оправ',desc:'Выложить в сторис о наборе моделей, пригласить в оптику, подключить UGC',priority:'P3',owner:'Тимур, Аянат',deadline:'2026-06-10',status:'Не начато',done:false},
+  {id:2,title:'Отснять детских офтальмологов в Астане',desc:'',priority:'P3',owner:'Бауржан',deadline:'',status:'Не начато',done:false},
+  {id:3,title:'Связаться с разработчиками Оптима по программе лояльности',desc:'',priority:'P2',owner:'Ахан, Бауржан',deadline:'',status:'Не начато',done:false},
+  {id:4,title:'Именные футляры на очки — заказать в Китае',desc:'',priority:'P3',owner:'',deadline:'',status:'Не начато',done:false},
+  {id:5,title:'Отснять специалистов Hoya',desc:'',priority:'P3',owner:'',deadline:'',status:'Не начато',done:false},
+  {id:6,title:'Упаковать материал для продавцов-консультантов',desc:'Взять информацию с прошлых оптик + оформить всё',priority:'P1',owner:'Ануар, Тимур',deadline:'',status:'Не начато',done:false},
+  {id:7,title:'Дать доступ Тимуру в Оптиму',desc:'Должность менеджера для просмотра информации',priority:'P1',owner:'Бауржан',deadline:'',status:'Не начато',done:false},
+  {id:8,title:'Установить AMO CRM — наладить воронку продаж',desc:'Наладить воронку продаж',priority:'P1',owner:'Арман',deadline:'2026-06-07',status:'В процессе',done:false},
+  {id:9,title:'Минимальный входовый продукт от 9 990 тенге',desc:'Разработать минимальный входовый продукт',priority:'P1',owner:'Бауржан, Ахан',deadline:'',status:'Не начато',done:false},
+  {id:10,title:'Встреча по программе лояльности Достык + семейная программа',desc:'',priority:'P3',owner:'Ануар, Тимур',deadline:'',status:'Не начато',done:false},
+  {id:11,title:'Агентские услуги с педиатрами и поликлиниками',desc:'',priority:'P2',owner:'Тимур',deadline:'',status:'Не начато',done:false},
+  {id:12,title:'Рефеллральная программа — возврат детей из поликлиник',desc:'',priority:'P2',owner:'Тимур',deadline:'',status:'Не начато',done:false},
+  {id:13,title:'Новый ассортимент оправ — закуп',desc:'',priority:'P1',owner:'Ануар, Бауржан, Ахан',deadline:'',status:'Не начато',done:false},
+  {id:14,title:'Повысить конверсию квалифицированных лидов до 80%',desc:'Сделать явный акцент на стоимость в первые секунды видео или на главный экран. Отсечь нецелевые обращения.',priority:'P1',owner:'Тимур, Арман, Аянат',deadline:'',status:'Не начато',done:false},
+  {id:15,title:'Сформировать тур по городам',desc:'13–14 июня первые выезды',priority:'P1',owner:'',deadline:'2026-06-13',status:'Не начато',done:false},
+  {id:16,title:'Второй детский день 20 июня',desc:'Пополнить бюджет на таргет заранее. Несколько креативов и офферов для таргетированной рекламы.',priority:'P1',owner:'',deadline:'2026-06-20',status:'Не начато',done:false},
+  {id:17,title:'Дизайн баннера-паучка + колонки со звуком',desc:'',priority:'P1',owner:'Тимур',deadline:'',status:'Не начато',done:false},
+];
+
+const CONTENT=[
+  {week:'Неделя 1 · 11–17 июня',days:[
+    {day:'Пн 11',posts:[{t:'Reels',txt:'День открытия',cls:'cp-reels'}]},
+    {day:'Вт 12',posts:[{t:'Stories',txt:'5 сторис: магазин',cls:'cp-stories'}]},
+    {day:'Ср 13',posts:[{t:'Карусель',txt:'Очки по форме лица',cls:'cp-post-ig'}]},
+    {day:'Чт 14',posts:[{t:'Reels',txt:'Детский офтальмолог',cls:'cp-reels'}]},
+    {day:'Пт 15',posts:[{t:'Пост',txt:'Линзы: как выбрать',cls:'cp-post-ig'}]},
+    {day:'Сб 16',posts:[{t:'Reels',txt:'Примерка до/после',cls:'cp-reels'}]},
+    {day:'Вс 17',posts:[{t:'Stories',txt:'ТОП оправ недели',cls:'cp-stories'}]},
+  ]},
+  {week:'Неделя 2 · 18–24 июня',days:[
+    {day:'Пн 18',posts:[{t:'Reels',txt:'Первый отзыв клиента',cls:'cp-reels'}]},
+    {day:'Вт 19',posts:[{t:'Карусель',txt:'Миопия у детей',cls:'cp-post-ig'}]},
+    {day:'Ср 20',posts:[{t:'Reels',txt:'Детский день 🎉',cls:'cp-reels'},{t:'TikTok',txt:'Акция открытия',cls:'cp-tiktok'}]},
+    {day:'Чт 21',posts:[{t:'Пост',txt:'Чем отличаются линзы',cls:'cp-post-ig'}]},
+    {day:'Пт 22',posts:[{t:'TikTok',txt:'Угадай цену очков',cls:'cp-tiktok'}]},
+    {day:'Сб 23',posts:[{t:'Stories',txt:'Акция выходного дня',cls:'cp-stories'}]},
+    {day:'Вс 24',posts:[{t:'Reels',txt:'Неделя за 60 сек',cls:'cp-reels'}]},
+  ]},
+];
+
+const SHOOTS=[
+  {title:'Фотосессия с жителями Кокшетау',date:'10.06.2026',loc:'Магазин VIZO',resp:'Тимур, Аянат',status:'Не начато',desc:'Набор моделей через сторис, UGC контент'},
+  {title:'Съёмка детского офтальмолога',date:'—',loc:'Астана',resp:'Бауржан',status:'Не начато',desc:'Интервью и рабочий процесс'},
+  {title:'Съёмка специалистов Hoya',date:'—',loc:'—',resp:'—',status:'Не начато',desc:'Коллаборация с брендом линз'},
+  {title:'Reels — знакомство с командой',date:'15.06.2026',loc:'Магазин VIZO',resp:'SMM',status:'Не начато',desc:'15–30 сек, живая атмосфера магазина'},
+  {title:'Детский день 20 июня',date:'20.06.2026',loc:'Магазин VIZO',resp:'Тимур',status:'Не начато',desc:'Полный видеоотчёт, фото, сторис'},
+];
+
+const UGC=[
+  {p:'Детские поликлиники Кокшетау',t:'Партнёрство',c:'Тимур',s:'Не начато',d:'Агентская рефеллральная программа'},
+  {p:'Педиатры города',t:'Рефералка',c:'Тимур',s:'Не начато',d:'Направление детей на проверку зрения'},
+  {p:'Программа лояльности Достык',t:'Партнёрство',c:'Ануар, Тимур',s:'Не начато',d:'Встреча по условиям сотрудничества'},
+  {p:'Hoya',t:'Коллаборация',c:'Бауржан',s:'Не начато',d:'Съёмка специалистов, совместный контент'},
+  {p:'Оптима CRM',t:'Интеграция',c:'Ахан, Бауржан',s:'Не начато',d:'Программа лояльности'},
+  {p:'AMO CRM',t:'Интеграция',c:'Арман',s:'В процессе',d:'Воронка продаж — дедлайн 07.06'},
+  {p:'Местные блогеры Кокшетау',t:'UGC',c:'Аянат',s:'Не начато',d:'Обзор магазина, примерка очков'},
+];
+
+const COMP=[
+  {n:'Оптика Стиль',a:'Большой',l:'Средний',ch:'Нет',pr:'8–40 тыс.',avg:'15–20 тыс.',dr:'Офтальмолог',cn:'Хорошая',cu:'7 000 тг',rt:'4.8',rv:'293',ig:'Слабый'},
+  {n:'Басар',a:'Маленький',l:'Слабый',ch:'Нет',pr:'5–35 тыс.',avg:'12–18 тыс.',dr:'?',cn:'Слабая',cu:'3 000 тг',rt:'4.3',rv:'71',ig:'Нет'},
+  {n:'Очкарик.kz',a:'Средний',l:'Средний',ch:'Нет',pr:'6–45 тыс.',avg:'15–22 тыс.',dr:'?',cn:'Хорошая продажа',cu:'3 500 тг',rt:'4.1',rv:'90',ig:'Есть'},
+  {n:'Jops',a:'Большой',l:'Высокий',ch:'Нет',pr:'13–60 тыс.',avg:'20–35 тыс.',dr:'Оптометрист',cn:'Сильная диагностика',cu:'Бесплатно',rt:'4.8',rv:'333',ig:'Активный'},
+  {n:'VIZO Optic',a:'Растущий',l:'Высший',ch:'Да — высшая кат.',pr:'15–60 тыс.',avg:'25 тыс.',dr:'2 офтальмолога',cn:'Экспертиза + продажи',cu:'Стратегия',rt:'—',rv:'Цель 50+',ig:'Активный с 1 дня'},
+];
+
+let tasks=JSON.parse(localStorage.getItem('vizo_branded')||'null')||TASKS;
+let editId=null,activePage='dashboard',activeFilter='all',expandedId=null;
+function save(){localStorage.setItem('vizo_branded',JSON.stringify(tasks));}
+function dL(d){if(!d)return 999;const a=new Date(d);a.setHours(0,0,0,0);const b=new Date();b.setHours(0,0,0,0);return Math.ceil((a-b)/86400000);}
+function fd(s){if(!s)return'—';return new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});}
+function sC(s){return s==='В процессе'?'s-progress':s==='Готово'?'s-done':'s-new';}
+function pC(p){return'tag-'+p.toLowerCase().replace(' ','');}
+
+function go(page){
+  activePage=page;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('nav-'+page);if(el)el.classList.add('active');
+  render();
+}
+
+function updateBadge(){
+  const n=tasks.filter(t=>t.status!=='Готово').length;
+  const b=document.getElementById('badge-t');
+  b.textContent=n;b.style.display=n?'inline':'none';
+}
+
+function render(){
+  const m=document.getElementById('main');
+  if(activePage==='dashboard')m.innerHTML=rDash();
+  else if(activePage==='tasks')m.innerHTML=rTasks();
+  else if(activePage==='kanban')m.innerHTML=rKanban();
+  else if(activePage==='calendar')m.innerHTML=rCal();
+  else if(activePage==='content')m.innerHTML=rContent();
+  else if(activePage==='shoots')m.innerHTML=rShoots();
+  else if(activePage==='ugc')m.innerHTML=rUGC();
+  else if(activePage==='competitors')m.innerHTML=rComp();
+  updateBadge();
+}
+
+function rDash(){
+  const total=tasks.length,done=tasks.filter(t=>t.status==='Готово').length;
+  const prog=tasks.filter(t=>t.status==='В процессе').length;
+  const urg=tasks.filter(t=>t.status!=='Готово'&&t.deadline&&dL(t.deadline)<=3).length;
+  const pct=Math.round(done/total*100);
+  const p1=tasks.filter(t=>t.priority==='P1'&&t.status!=='Готово');
+  const near=[...tasks].filter(t=>t.status!=='Готово'&&t.deadline).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,4);
+  return`
+  <div class="page-header"><div class="page-title">Дашборд</div><div class="page-num">${today.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Всего задач</div><div class="stat-val">${total}</div><div class="stat-sub">из таблицы VIZO</div><div class="stat-bar"><div class="stat-fill" style="width:100%;background:var(--border)"></div></div></div>
+    <div class="stat"><div class="stat-label">Выполнено</div><div class="stat-val" style="color:var(--green)">${done}</div><div class="stat-sub">${pct}% от плана</div><div class="stat-bar"><div class="stat-fill" style="width:${pct}%;background:var(--green)"></div></div></div>
+    <div class="stat"><div class="stat-label">В процессе</div><div class="stat-val" style="color:var(--purple)">${prog}</div><div class="stat-sub">активных</div><div class="stat-bar"><div class="stat-fill" style="width:${Math.round(prog/total*100)}%;background:var(--purple)"></div></div></div>
+    <div class="stat"><div class="stat-label">Срочно</div><div class="stat-val" style="color:var(--red)">${urg}</div><div class="stat-sub">дедлайн ≤ 3 дня</div><div class="stat-bar"><div class="stat-fill" style="width:${Math.round(urg/total*100)}%;background:var(--red)"></div></div></div>
+  </div>
+  <div class="prg-card"><div class="prg-hd"><span class="prg-label">Общий прогресс</span><span class="prg-pct">${pct}%</span></div><div class="prg-bar"><div class="prg-fill" style="width:${pct}%"></div></div></div>
+  ${urg?tasks.filter(t=>t.status!=='Готово'&&t.deadline&&dL(t.deadline)<=3).map(t=>`<div class="alert alert-red">⚠️ <strong>${t.title}</strong> — дедлайн ${fd(t.deadline)}</div>`).join(''):'<div class="alert alert-green">✅ Нет срочных задач — всё под контролем!</div>'}
+  <div class="sec-hd" style="margin-top:8px"><div><span class="sec-title">P1 — Высокий приоритет</span><span class="sec-count">${p1.length} задач</span></div><button class="sec-btn primary" onclick="go('tasks')">Все задачи →</button></div>
+  <div class="task-list">${p1.slice(0,5).map(t=>tCard(t)).join('')}</div>
+  ${near.length?`<div class="sec-hd"><div><span class="sec-title">Ближайшие дедлайны</span></div></div><div class="task-list">${near.map(t=>tCard(t)).join('')}</div>`:''}`;
+}
+
+function rTasks(){
+  const filters=[{k:'all',l:'Все'},{k:'P1',l:'P1 Высокий'},{k:'P2',l:'P2 Средний'},{k:'P3',l:'P3 Низкий'},{k:'progress',l:'В процессе'},{k:'done',l:'Готово'}];
+  let f=[...tasks];
+  if(activeFilter==='P1') f=f.filter(t=>t.priority==='P1');
+  else if(activeFilter==='P2') f=f.filter(t=>t.priority==='P2');
+  else if(activeFilter==='P3') f=f.filter(t=>t.priority==='P3');
+  else if(activeFilter==='progress') f=f.filter(t=>t.status==='В процессе');
+  else if(activeFilter==='done') f=f.filter(t=>t.status==='Готово');
+  const act=f.filter(t=>t.status!=='Готово');
+  const dn=f.filter(t=>t.status==='Готово');
+  return`
+  <div class="page-header"><div class="page-title">Задачи</div><div class="page-num">${act.length} активных</div></div>
+  <div class="sec-hd"><div></div><button class="sec-btn primary" onclick="openModal()">+ Добавить задачу</button></div>
+  <div class="filters">${filters.map(f=>`<button class="fbtn ${activeFilter===f.k?'on':''}" onclick="setF('${f.k}')">${f.l}</button>`).join('')}</div>
+  <div class="task-list">${act.length?act.map(t=>tCard(t)).join(''):'<div class="empty">Нет задач в этом разделе</div>'}</div>
+  ${dn.length?`<div class="sec-hd"><div><span class="sec-title">Завершённые</span><span class="sec-count">${dn.length}</span></div></div><div class="task-list">${dn.map(t=>tCard(t)).join('')}</div>`:''}`;
+}
+
+function tCard(t){
+  const d=dL(t.deadline);
+  const dlC=t.deadline&&d<=0?'urg':t.deadline&&d<=3?'urg':t.deadline&&d<=7?'soon':'';
+  const dlT=!t.deadline?'Без дедлайна':d<0?`Просрочено ${Math.abs(d)}д`:d===0?'Сегодня':d===1?'Завтра':`${d} дн.`;
+  const isE=expandedId===t.id;
+  return`<div class="task-card ${t.priority.toLowerCase()} ${t.status==='Готово'?'done':''} ${isE?'expanded':''}" onclick="toggleE(${t.id})">
+    <div class="tc-check ${t.status==='Готово'?'on':''}" onclick="event.stopPropagation();cycleS(${t.id})"></div>
+    <div class="tc-body">
+      <div class="tc-title">${t.title}</div>
+      ${t.desc?`<div class="tc-desc">${t.desc}</div>`:''}
+      <div class="tc-meta">
+        <span class="tag tag-${t.priority.toLowerCase()}">${t.priority}</span>
+        <span class="t-status ${sC(t.status)}">${t.status}</span>
+        ${t.owner?`<span class="t-owner">👤 ${t.owner}</span>`:''}
+        ${t.deadline?`<span class="tc-dl ${dlC}">📅 ${fd(t.deadline)} · ${dlT}</span>`:''}
+      </div>
+      <div class="tc-actions">
+        <button class="tc-act-btn" onclick="event.stopPropagation();editT(${t.id})">✏️ Редактировать</button>
+        <button class="tc-act-btn" onclick="event.stopPropagation();cycleS(${t.id})">🔄 Статус</button>
+        <button class="tc-act-btn danger" onclick="event.stopPropagation();delT(${t.id})">🗑 Удалить</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function rKanban(){
+  const cols=[{k:'Не начато',l:'Не начато',c:'var(--mid)'},{k:'В процессе',l:'В процессе',c:'var(--purple)'},{k:'Готово',l:'Готово',c:'var(--green)'}];
+  return`
+  <div class="page-header"><div class="page-title">Канбан</div><button class="sec-btn primary" onclick="openModal()">+ Задача</button></div>
+  <div class="kanban">${cols.map(col=>{
+    const ct=tasks.filter(t=>t.status===col.k);
+    return`<div class="kanban-col">
+      <div class="kanban-hd"><div style="display:flex;align-items:center"><div style="width:8px;height:8px;border-radius:50%;background:${col.c};margin-right:8px"></div>${col.l}</div><span style="font-size:12px;color:var(--mid)">${ct.length}</span></div>
+      ${ct.map(t=>`<div class="k-card k${t.priority.toLowerCase()}" onclick="editT(${t.id})">
+        <div class="k-title">${t.title}</div>
+        <div class="k-meta">
+          <span class="tag tag-${t.priority.toLowerCase()}" style="font-size:10px">${t.priority}</span>
+          ${t.owner?`<span class="k-owner">👤 ${t.owner}</span>`:''}
+          ${t.deadline?`<span class="k-owner">📅 ${fd(t.deadline)}</span>`:''}
+        </div>
+      </div>`).join('')}
+      <button class="sec-btn" style="width:100%;justify-content:center;margin-top:6px" onclick="openModalStatus('${col.k}')">+ Добавить</button>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function rCal(){
+  const yr=2026,mo=5,first=new Date(yr,mo,1).getDay(),dim=new Date(yr,mo+1,0).getDate();
+  const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],off=(first+6)%7;
+  const isJune=today.getMonth()===5&&today.getFullYear()===2026;
+  let h=`<div class="page-header"><div class="page-title">Календарь</div><div class="page-num">Июнь 2026</div></div><div class="cal-grid">`;
+  days.forEach(d=>h+=`<div class="cal-dh">${d}</div>`);
+  for(let i=0;i<off;i++) h+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=dim;d++){
+    const isT=isJune&&d===today.getDate();
+    const ds=`2026-06-${String(d).padStart(2,'0')}`;
+    const dt=tasks.filter(t=>t.deadline===ds);
+    h+=`<div class="cal-day ${isT?'today':''} ${dt.length?'has-ev':''}">
+      <div class="cal-dn">${d}</div>
+      ${dt.map(t=>`<div class="cal-ev ce-${t.priority==='P1'?'p1':t.priority==='P2'?'p2':'p3'}" onclick="editT(${t.id})" title="${t.title}">${t.title.substring(0,16)}…</div>`).join('')}
+    </div>`;
+  }
+  return h+'</div>';
+}
+
+function rContent(){
+  return`<div class="page-header"><div class="page-title">Контент-план</div></div>`+
+  CONTENT.map(w=>`
+  <div class="cp-week-title">${w.week}</div>
+  <div class="cp-grid">${w.days.map(d=>`
+    <div class="cp-cell">
+      <div class="cp-day">${d.day}</div>
+      ${d.posts.map(p=>`<div class="cp-post ${p.cls}"><strong>${p.t}</strong><br>${p.txt}</div>`).join('')}
+    </div>`).join('')}
+  </div>`).join('');
+}
+
+function rShoots(){
+  return`<div class="page-header"><div class="page-title">Расписание съёмок</div></div>`+
+  SHOOTS.map(s=>`<div class="shoot-card">
+    <div class="shoot-icon">🎬</div>
+    <div class="shoot-body">
+      <div class="shoot-title">${s.title}</div>
+      ${s.desc?`<div class="shoot-desc">${s.desc}</div>`:''}
+      <div class="shoot-meta" style="margin-top:6px">
+        <span class="t-status ${sC(s.status)}">${s.status}</span>
+        ${s.resp!=='—'?`<span class="t-owner">👤 ${s.resp}</span>`:''}
+        <span class="tc-dl">📅 ${s.date}</span>
+        ${s.loc!=='—'?`<span class="tc-dl">📍 ${s.loc}</span>`:''}
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function rUGC(){
+  return`<div class="page-header"><div class="page-title">UGC и Партнёрства</div></div>
+  <div class="ugc-wrap"><table class="vizo-table">
+    <thead><tr><th>Партнёр</th><th>Тип</th><th>Контакт</th><th>Статус</th><th>Детали</th></tr></thead>
+    <tbody>${UGC.map(u=>`<tr>
+      <td>${u.p}</td>
+      <td><span class="tag ${u.t==='Партнёрство'?'tag-p2':u.t==='Интеграция'?'tag-p1':'tag-p3'}">${u.t}</span></td>
+      <td>${u.c}</td>
+      <td><span class="t-status ${sC(u.s)}">${u.s}</span></td>
+      <td style="font-size:12px;font-weight:400">${u.d}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function rComp(){
+  const fields=[{k:'a',l:'Ассортимент'},{k:'l',l:'Линзы'},{k:'ch',l:'Детский врач'},{k:'pr',l:'Цены'},{k:'avg',l:'Средний чек'},{k:'dr',l:'Специалист'},{k:'cn',l:'Консультация'},{k:'cu',l:'Проверка зрения'},{k:'rt',l:'Рейтинг'},{k:'rv',l:'Отзывы'},{k:'ig',l:'Instagram'}];
+  return`<div class="page-header"><div class="page-title">Анализ конкурентов</div></div>
+  <div class="ugc-wrap"><table class="vizo-table">
+    <thead><tr><th>Критерий</th>${COMP.map(c=>`<th style="${c.n==='VIZO Optic'?'background:var(--orange);color:#fff':''}">${c.n}</th>`).join('')}</tr></thead>
+    <tbody>${fields.map(f=>`<tr>
+      <td>${f.l}</td>
+      ${COMP.map(c=>`<td class="${c.n==='VIZO Optic'?'vizo-row':''}" style="${c.n==='VIZO Optic'?'background:rgba(232,83,26,.06);font-weight:700;color:var(--orange)':''}">
+        ${c.n==='VIZO Optic'&&(c[f.k].includes('Да')||c[f.k].includes('офтальмолог')||c[f.k].includes('Высший')||c[f.k].includes('Активный'))?'✅ ':''} ${c[f.k]}
+      </td>`).join('')}
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function toggleE(id){expandedId=expandedId===id?null:id;render();}
+function setF(f){activeFilter=f;go('tasks');}
+function cycleS(id){
+  const t=tasks.find(t=>t.id===id);if(!t)return;
+  const ss=['Не начато','В процессе','Готово'];
+  t.status=ss[(ss.indexOf(t.status)+1)%ss.length];
+  t.done=t.status==='Готово';save();render();
+}
+function delT(id){if(confirm('Удалить задачу?')){tasks=tasks.filter(t=>t.id!==id);save();render();}}
+
+let mStatus='Не начато';
+function openModal(){mStatus='Не начато';fillModal(null,null);}
+function openModalStatus(s){mStatus=s;fillModal(null,s);}
+function fillModal(t,s){
+  editId=t?t.id:null;
+  document.getElementById('modal-title').textContent=t?'Редактировать':'Новая задача';
+  document.getElementById('f-title').value=t?t.title:'';
+  document.getElementById('f-desc').value=t?t.desc:'';
+  document.getElementById('f-dl').value=t?t.deadline:todayStr;
+  document.getElementById('f-owner').value=t?t.owner:'';
+  document.getElementById('f-prio').value=t?t.priority:'P1';
+  document.getElementById('f-status').value=t?t.status:(s||'Не начато');
+  document.getElementById('modal').style.display='flex';
+  setTimeout(()=>document.getElementById('f-title').focus(),50);
+}
+function editT(id){const t=tasks.find(t=>t.id===id);if(t)fillModal(t,null);}
+function closeModal(){document.getElementById('modal').style.display='none';editId=null;}
+function saveTask(){
+  const title=document.getElementById('f-title').value.trim();
+  if(!title){document.getElementById('f-title').focus();return;}
+  const data={title,desc:document.getElementById('f-desc').value.trim(),deadline:document.getElementById('f-dl').value,owner:document.getElementById('f-owner').value.trim(),priority:document.getElementById('f-prio').value,status:document.getElementById('f-status').value,done:document.getElementById('f-status').value==='Готово'};
+  if(editId){const t=tasks.find(t=>t.id===editId);if(t)Object.assign(t,data);}
+  else tasks.push({id:Date.now(),...data});
+  save();closeModal();render();
+}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+render();
+</script>
+</body>
+</html>
